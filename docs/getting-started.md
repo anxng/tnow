@@ -146,7 +146,7 @@ tnow
 The TUI opens with the input pane focused.
 
 1. Type or paste text.
-2. Press `Alt+Enter` to translate.
+2. Press `Enter` to translate.
 3. Press `Tab` to switch to **Analyze** mode for word analysis.
 4. Press `Ctrl+L` to cycle the target language, or type `/to ` to pick one from the palette.
 5. Press `Ctrl+D` to quit.

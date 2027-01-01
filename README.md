@@ -133,7 +133,7 @@ tnow --word --to vi serendipity
 tnow
 ```
 
-Type, then press `Alt+Enter` (or `Ctrl+S`) to translate. Use `Tab` to switch between **Quick** translation and **Analyze** mode.
+Type, then press `Enter` (or `Ctrl+S`) to translate. Use `Alt+Enter` for a newline and `Tab` to switch between **Quick** translation and **Analyze** mode.
 
 ## Usage
 
@@ -172,8 +172,9 @@ The TUI is a two-pane workspace: input on the left, result on the right. It is i
 
 | Key | Action |
 | --- | --- |
-| `Enter` | Newline in the input; accepts a highlighted suggestion |
-| `Alt+Enter` / `Ctrl+S` / `Ctrl+J` / `Ctrl+Enter` | Submit |
+| `Enter` | Submit; accepts a highlighted suggestion when a menu is open |
+| `Alt+Enter` | Insert a newline in the input |
+| `Ctrl+S` / `Ctrl+J` / `Ctrl+Enter` | Submit |
 | `Tab` | Toggle Quick ↔ Analyze; accept a suggestion when a menu is open |
 | `Ctrl+Y` | Copy the result to the clipboard |
 | `Ctrl+L` | Cycle eight common target languages |
@@ -318,7 +319,7 @@ make vet         # go vet ./...
 make fmt         # gofmt -w .
 make lint        # golangci-lint run ./...
 make lint-fix    # golangci-lint run --fix ./...
-make install     # go install ./cmd/tnow
+make install     # go install and update any shadowing tnow in PATH
 ```
 
 Linting is enforced with **golangci-lint v2** using [`.golangci.yml`](.golangci.yml). CI runs formatting checks, `go vet`, the race-enabled test suite, a build, and linting.
