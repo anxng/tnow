@@ -116,7 +116,7 @@ func TestQuickSubmitShowsProgressInResultPanelImmediately(t *testing.T) {
 
 	done := make(chan tea.Model, 1)
 	go func() {
-		tm, _ := m.Update(tea.KeyMsg{Type: tea.KeyEnter, Alt: true})
+		tm, _ := m.Update(tea.KeyMsg{Type: tea.KeyEnter})
 		done <- tm
 	}()
 
@@ -124,11 +124,11 @@ func TestQuickSubmitShowsProgressInResultPanelImmediately(t *testing.T) {
 	case tm := <-done:
 		m = tm.(Model)
 	case <-time.After(250 * time.Millisecond):
-		t.Fatal("Alt+Enter blocked until the provider responded")
+		t.Fatal("Enter blocked until the provider responded")
 	}
 
 	if !m.loading {
-		t.Fatal("expected loading state immediately after Alt+Enter")
+		t.Fatal("expected loading state immediately after Enter")
 	}
 
 	lines := plainLines(m.View())

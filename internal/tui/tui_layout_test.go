@@ -60,6 +60,21 @@ func TestSlashMenuShowsAndSurvivesRootEnter(t *testing.T) {
 	}
 }
 
+func TestAltEnterInsertsNewline(t *testing.T) {
+	m := testModelWithProviders(t)
+	m.input.SetValue("hello")
+	m.input.CursorEnd()
+
+	tm, _ := m.Update(tea.KeyMsg{Type: tea.KeyEnter, Alt: true})
+	m = tm.(Model)
+	if got := m.input.Value(); got != "hello\n" {
+		t.Fatalf("input = %q, want %q", got, "hello\n")
+	}
+	if m.loading {
+		t.Fatal("Alt+Enter should insert a newline, not submit")
+	}
+}
+
 func TestSlashMenuWorksAfterMultilineText(t *testing.T) {
 	m := testModelWithProviders(t)
 	m.input.SetValue("hello\n")

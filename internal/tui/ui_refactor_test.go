@@ -115,7 +115,7 @@ func TestFooterOnlyShowsContextShortcuts(t *testing.T) {
 	m := sizedModel(t, 100, 30)
 
 	idle := ansi.Strip(m.View())
-	for _, want := range []string{"Alt+Enter Translate", "Commands", "Mode", "Quit"} {
+	for _, want := range []string{"Enter Translate", "Commands", "Mode", "Quit"} {
 		if !strings.Contains(idle, want) {
 			t.Errorf("idle footer missing %q:\n%s", want, idle)
 		}
