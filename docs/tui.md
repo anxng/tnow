@@ -27,7 +27,7 @@ tnow --word
 │                               │                                   │
 │                               │                                   │
 ├───────────────────────────────┴───────────────────────────────────┤
-│ Alt+Enter Translate   / Commands   Tab Mode   Ctrl+D Quit          │
+│ Enter Translate   / Commands   Tab Mode   Ctrl+D Quit              │
 └───────────────────────────────────────────────────────────────────┘
 ```
 
@@ -54,8 +54,8 @@ Switch modes with `Tab` or `/word`. Switching modes clears the result but keeps 
 
 | Key | Action |
 | --- | --- |
-| `Enter` | Insert a newline; accepts the highlighted suggestion when a palette is open |
-| `Alt+Enter` | Submit (translate or analyze) |
+| `Enter` | Submit (translate or analyze); accepts the highlighted suggestion when a palette is open |
+| `Alt+Enter` | Insert a newline in the input |
 | `Ctrl+Enter` | Submit, where the terminal reports it distinctly |
 | `Ctrl+S` | Submit |
 | `Ctrl+J` | Submit |

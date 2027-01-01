@@ -1279,15 +1279,14 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 			m.scrollResult(1)
 			return m, nil
 
-		case "ctrl+s", "ctrl+enter", "alt+enter", "ctrl+j":
+		case "ctrl+s", "ctrl+enter", "ctrl+j", "enter":
+			// Suggestion Enter handling already ran above.
 			return m.submit()
-		case "enter":
-			// Suggestion Enter handling already ran above. By the time we get
-			// here, a slash command with arguments (or an unknown command) can
-			// be submitted; ordinary Enter inserts a newline in the textarea.
-			if strings.HasPrefix(effectiveSlashLine(m.input.Value()), "/") {
-				return m.submit()
-			}
+		case "alt+enter":
+			m.input.InsertString("\n")
+			m.focusOutput = false
+			m = m.syncInputSize()
+			return m, nil
 		}
 
 	case streamStartMsg:
@@ -2222,7 +2221,7 @@ func (m Model) renderResultCard(cardWidth, cardHeight int) string {
 				// Quick keeps its single animated spinner in the footer, but
 				// the provider may take a couple of seconds to send the first
 				// chunk. Show progress in the result panel right away so the
-				// screen never looks idle after Alt+Enter.
+				// screen never looks idle after submit.
 				message = quickLoadingMessage(statusText)
 			}
 			style = m.styles.StatusWarning
@@ -2415,9 +2414,9 @@ func (m Model) footerHints() []keyHint {
 			hints = append(hints, keyHint{key: "PgUp/PgDn", desc: "Scroll"})
 		}
 		if m.mode == ModeAnalyze {
-			hints = append(hints, keyHint{key: "Alt+Enter", desc: "Retry"})
+			hints = append(hints, keyHint{key: "Enter", desc: "Retry"})
 		} else {
-			hints = append(hints, keyHint{key: "Alt+Enter", desc: "Retry"})
+			hints = append(hints, keyHint{key: "Enter", desc: "Retry"})
 		}
 		return append(hints, keyHint{key: "/", desc: "Commands"})
 	}
@@ -2426,7 +2425,7 @@ func (m Model) footerHints() []keyHint {
 		submit = "Analyze"
 	}
 	return []keyHint{
-		{key: "Alt+Enter", desc: submit},
+		{key: "Enter", desc: submit},
 		{key: "/", desc: "Commands"},
 		{key: "Tab", desc: "Mode"},
 		{key: "Ctrl+D", desc: "Quit"},
